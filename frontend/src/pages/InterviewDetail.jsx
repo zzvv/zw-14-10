@@ -285,9 +285,9 @@ export default function InterviewDetail() {
     return <div className="text-sm text-gray-500">未找到面试信息</div>
   }
 
-  const canReschedule = interview.status !== '已取消' && interview.status !== '已完成'
-  const canCancel = interview.status !== '已完成'
-  const canEvaluate = interview.status !== '已取消' && interview.status !== '已完成'
+  const canReschedule = interview.status === '待面试' || interview.status === '已改期'
+  const canCancel = interview.status === '待面试' || interview.status === '已改期'
+  const canEvaluate = interview.status === '待面试' || interview.status === '已改期'
 
   const inputClass =
     'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500'

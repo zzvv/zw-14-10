@@ -188,8 +188,8 @@ export default function InterviewList() {
     }
   }
 
-  const canReschedule = (status) => status !== '已取消' && status !== '已完成'
-  const canCancel = (status) => status !== '已完成'
+  const canReschedule = (status) => status === '待面试' || status === '已改期'
+  const canCancel = (status) => status === '待面试' || status === '已改期'
 
   const inputClass =
     'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500'

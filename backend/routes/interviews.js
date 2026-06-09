@@ -58,7 +58,7 @@ router.post('/:id/reschedule', async (req, res) => {
     const { scheduledAt, location, interviewers, meetingLink, duration, reason } = req.body;
     const doc = await Interview.findById(req.params.id);
     if (!doc) return res.status(404).json({ success: false, message: '面试不存在' });
-    if (doc.status === '已取消' || doc.status === '已完成') {
+    if (doc.status !== '待面试' && doc.status !== '已改期') {
       return res.status(400).json({ success: false, message: '当前状态不允许改期' });
     }
 
@@ -97,8 +97,8 @@ router.post('/:id/cancel', async (req, res) => {
     }
     const doc = await Interview.findById(req.params.id);
     if (!doc) return res.status(404).json({ success: false, message: '面试不存在' });
-    if (doc.status === '已完成') {
-      return res.status(400).json({ success: false, message: '已完成的面试不能取消' });
+    if (doc.status !== '待面试' && doc.status !== '已改期') {
+      return res.status(400).json({ success: false, message: '当前状态不允许取消' });
     }
 
     doc.status = '已取消';
@@ -116,8 +116,8 @@ router.post('/:id/submit-evaluation', async (req, res) => {
   try {
     const doc = await Interview.findById(req.params.id);
     if (!doc) return res.status(404).json({ success: false, message: '面试不存在' });
-    if (doc.status === '已取消') {
-      return res.status(400).json({ success: false, message: '已取消的面试不可提交评价' });
+    if (doc.status !== '待面试' && doc.status !== '已改期') {
+      return res.status(400).json({ success: false, message: '当前状态不可提交评价' });
     }
 
     const { dimensions, overallScore, overallEvaluation, recommendation } = req.body;
