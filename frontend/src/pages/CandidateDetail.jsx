@@ -394,18 +394,33 @@ export default function CandidateDetail() {
                         会议链接
                       </a>
                     )}
+                    {iv.status === '已取消' && iv.cancelReason && (
+                      <p className="text-xs text-rose-600 mt-1">
+                        取消原因：{iv.cancelReason}
+                      </p>
+                    )}
                   </div>
-                  <span
-                    className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                      iv.status === '已完成'
-                        ? 'bg-emerald-100 text-emerald-700'
-                        : iv.status === '已取消'
-                        ? 'bg-gray-100 text-gray-700'
-                        : 'bg-blue-100 text-blue-700'
-                    }`}
-                  >
-                    {iv.status || '待进行'}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                        iv.status === '已完成'
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : iv.status === '已取消'
+                          ? 'bg-gray-100 text-gray-700'
+                          : iv.status === '已改期'
+                          ? 'bg-amber-100 text-amber-700'
+                          : 'bg-blue-100 text-blue-700'
+                      }`}
+                    >
+                      {iv.status || '待面试'}
+                    </span>
+                    <button
+                      onClick={() => navigate(`/interviews/${iv.id}`)}
+                      className="rounded-lg px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+                    >
+                      查看
+                    </button>
+                  </div>
                 </div>
                 {Array.isArray(iv.interviewers) &&
                   iv.interviewers.length > 0 && (

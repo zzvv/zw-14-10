@@ -1,17 +1,19 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useRecruit } from '../context/RecruitContext'
-import { Plus, Search, Filter } from 'lucide-react'
+import { Plus, Search, Filter, Eye } from 'lucide-react'
 
 const statusOptions = [
   { value: '', label: '全部状态' },
-  { value: '待进行', label: '待进行' },
+  { value: '待面试', label: '待面试' },
+  { value: '已改期', label: '已改期' },
   { value: '已完成', label: '已完成' },
   { value: '已取消', label: '已取消' },
 ]
 
 const statusBadge = {
-  待进行: 'bg-blue-100 text-blue-700',
+  待面试: 'bg-blue-100 text-blue-700',
+  已改期: 'bg-amber-100 text-amber-700',
   已完成: 'bg-emerald-100 text-emerald-700',
   已取消: 'bg-gray-100 text-gray-700',
 }
@@ -105,19 +107,20 @@ export default function InterviewList() {
                 <th className="px-4 py-3 text-left font-medium">面试时间</th>
                 <th className="px-4 py-3 text-left font-medium">地点/链接</th>
                 <th className="px-4 py-3 text-left font-medium">状态</th>
+                <th className="px-4 py-3 text-left font-medium">操作</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
               {loading && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-6 text-center text-gray-500">
+                  <td colSpan={7} className="px-4 py-6 text-center text-gray-500">
                     加载中...
                   </td>
                 </tr>
               )}
               {!loading && interviews.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-6 text-center text-gray-500">
+                  <td colSpan={7} className="px-4 py-6 text-center text-gray-500">
                     暂无面试
                   </td>
                 </tr>
@@ -155,8 +158,17 @@ export default function InterviewList() {
                           statusBadge[iv.status] || 'bg-gray-100 text-gray-700'
                         }`}
                       >
-                        {iv.status || '待进行'}
+                        {iv.status || '待面试'}
                       </span>
+                    </td>
+                    <td className="px-4 py-3">
+                      <button
+                        onClick={() => navigate(`/interviews/${iv.id}`)}
+                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        详情
+                      </button>
                     </td>
                   </tr>
                 ))}

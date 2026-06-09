@@ -6,6 +6,14 @@ const dimensionSchema = new mongoose.Schema({
   weight: { type: Number, default: 1 }
 }, { _id: false });
 
+const rescheduleRecordSchema = new mongoose.Schema({
+  scheduledAt: { type: Date, required: true },
+  location: { type: String },
+  interviewers: [{ name: String, email: String }],
+  rescheduledAt: { type: Date, default: Date.now },
+  reason: { type: String }
+}, { _id: false });
+
 const interviewSchema = new mongoose.Schema({
   interviewNo: { type: String, required: true, unique: true },
   candidateId: { type: mongoose.Schema.Types.ObjectId, ref: 'Candidate', required: true },
@@ -25,7 +33,10 @@ const interviewSchema = new mongoose.Schema({
   overallEvaluation: { type: String },
   recommendation: { type: String, enum: ['强烈推荐', '推荐', '一般', '不推荐'], default: '一般' },
   completedAt: { type: Date },
-  notified: { type: Boolean, default: false }
+  notified: { type: Boolean, default: false },
+  cancelReason: { type: String },
+  canceledAt: { type: Date },
+  rescheduleHistory: [rescheduleRecordSchema]
 }, { timestamps: true });
 
 module.exports = mongoose.model('Interview', interviewSchema);

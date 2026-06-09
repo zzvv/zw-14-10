@@ -17,7 +17,7 @@ router.get('/stats', async (req, res) => {
     const talentPoolCount = await TalentPool.countDocuments();
     const upcomingInterviews = await Interview.countDocuments({
       scheduledAt: { $gte: new Date(), $lte: moment().add(7, 'days').toDate() },
-      status: '待面试'
+      status: { $in: ['待面试', '已改期'] }
     });
 
     res.json({

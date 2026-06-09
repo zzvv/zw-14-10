@@ -96,6 +96,18 @@ export const RecruitProvider = ({ children }) => {
     return res.data
   }
 
+  const rescheduleInterview = async (id, data) => {
+    const res = await axios.post(`${API_BASE}/interviews/${id}/reschedule`, data)
+    await fetchInterviews()
+    return res.data
+  }
+
+  const cancelInterview = async (id, data) => {
+    const res = await axios.post(`${API_BASE}/interviews/${id}/cancel`, data)
+    await fetchInterviews()
+    return res.data
+  }
+
   const submitEvaluation = async (id, data) => {
     await axios.post(`${API_BASE}/interviews/${id}/submit-evaluation`, data)
     await fetchInterviews()
@@ -114,7 +126,7 @@ export const RecruitProvider = ({ children }) => {
       positions, candidates, interviews, talents, stats, loading,
       fetchPositions, fetchCandidates, fetchInterviews, fetchTalents, fetchStats,
       createPosition, createCandidate, advanceCandidate, rollbackCandidate, rejectCandidate,
-      createInterview, submitEvaluation
+      createInterview, rescheduleInterview, cancelInterview, submitEvaluation
     }}>
       {children}
     </RecruitContext.Provider>
